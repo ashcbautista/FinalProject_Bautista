@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Floraia — Seasonal Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Emilys+Candy&display=swap" rel="stylesheet">
+<!-- CSS STYLE BLOCK: Seasonal guide styles -->
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* CSS SECTION: Design tokens and season colors */
+  :root {
+    --ink: #5c6f3c;
+    --dark-pink: #824a48;
+    --green-dark: #173404;
+    --green-mid: #3B6D11;
+    --green-light: #EAF3DE;
+    --pink-dark: #72243E;
+    --pink-light: #FBEAF0;
+    --amber-dark: #633806;
+    --amber-light: #FAEEDA;
+    --blue-dark: #1a3a5c;
+    --blue-light: #E6F1FB;
+    --sand: #F7F4EF;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --border: rgba(0,0,0,0.08);
+    --white: #ffffff;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+
+    /* season colors */
+    --spring-bg: #FBEAF0;
+    --spring-dark: #72243E;
+    --spring-mid: #99365a;
+    --summer-bg: #FAEEDA;
+    --summer-dark: #633806;
+    --summer-mid: #854F0B;
+    --autumn-bg: #FAECE7;
+    --autumn-dark: #993C1D;
+    --autumn-mid: #7a3015;
+    --winter-bg: #E6F1FB;
+    --winter-dark: #1a3a5c;
+    --winter-mid: #2d5a8a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  /* CSS SECTION: Base page styles */
+  body {
+    font-family: var(--sans);
+    background: var(--sand);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* CSS SECTION: Navigation styles */
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 22px;
+    color: var(--ink); text-decoration: none;
+    font-style: italic;
+  }
+  .nav-back {
+    font-size: 13px; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--ink); }
+
+  /* CSS SECTION: Hero banner styles */
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 72px 48px 64px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color:  #EEEDFE; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: inline-block;
+    width: 28px; height: 1px; background: #EEEDFE;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 52px); font-weight: 500;
+    color: #EEEDFE; line-height: 1.2; margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-family: 'Emilys Candy', serif;
+    font-style: normal; color: #c8d89a;
+  }
+  .hero-sub {
+    font-size: 15px; line-height: 1.7;
+    color: #EEEDFE; max-width: 440px; margin: 0 auto 36px;
+  }
+
+  /* CSS SECTION: Tab controls */
+  /* ── SEASON TABS ── */
+  .tabs-wrap {
+    display: flex; justify-content: center; gap: 8px;
+    padding: 32px 48px 0;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 999px;
+    font-family: var(--sans); font-size: 13px; font-weight: 500;
+    border: 1.5px solid transparent;
+    cursor: pointer; transition: all 0.2s;
+    background: var(--white);
+    color: var(--text-muted);
+    border-color: var(--border);
+  }
+  .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: #EAF3DE; border-color: var(--ink); }
+  .tab-icon { font-size: 16px; }
+
+  /* ── SEASON SECTIONS ── */
+  .season-section { display: none; padding: 40px 48px 64px; }
+  .season-section.active { display: block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CSS SECTION: Season section layout */
+  .season-header {
+    border-radius: 20px;
+    padding: 40px 48px;
+    margin-bottom: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .season-header-text h2 {
+    font-family: var(--serif);
+    font-size: 36px; font-weight: 500;
+    line-height: 1.2; margin-bottom: 10px;
+  }
+  .season-header-text p {
+    font-size: 14px; line-height: 1.7; max-width: 420px;
+  }
+  .season-months {
+    display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+  }
+  .month-pill {
+    font-size: 11px; font-weight: 500;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid currentColor;
+    opacity: 0.7;
+  }
+  .season-icon-big { font-size: 72px; line-height: 1; }
+
+  /* CSS SECTION: Flower card grid styles */
+  /* ── FLOWER GRID ── */
+  .flowers-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 16px;
+  }
+  .flowers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .flower-card {
+    background: var(--white);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .flower-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+  .flower-card-img {
+    height: 120px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .flower-card-img img {
+    width: 65%; height: 85%; object-fit: contain;
+    transition: transform 0.3s;
+  }
+  .flower-card:hover .flower-card-img img { transform: scale(1.06); }
+  .flower-card-body { padding: 14px 16px 16px; }
+  .flower-card-name {
+    font-family: var(--serif);
+    font-size: 15px; font-weight: 500;
+    color: var(--text); margin-bottom: 3px;
+  }
+  .flower-card-meaning {
+    font-size: 11px; color: var(--text-muted);
+    margin-bottom: 10px; line-height: 1.4;
+  }
+  .flower-tag {
+    font-size: 10px; font-weight: 500;
+    padding: 3px 9px; border-radius: 999px;
+    display: inline-block;
+  }
+
+  /* CSS SECTION: Seasonal color themes */
+  /* ── SEASON COLORS ── */
+  /* Spring */
+  #spring .season-header { background: var(--spring-bg); color: var(--spring-dark); }
+  #spring .season-header-text h2 { color: var(--spring-dark); }
+  #spring .season-header-text p { color: var(--spring-mid); }
+  #spring .month-pill { color: var(--spring-dark); }
+
+  /* Summer */
+  #summer .season-header { background: var(--summer-bg); color: var(--summer-dark); }
+  #summer .season-header-text h2 { color: var(--summer-dark); }
+  #summer .season-header-text p { color: var(--summer-mid); }
+  #summer .month-pill { color: var(--summer-dark); }
+
+  /* Autumn */
+  #autumn .season-header { background: var(--autumn-bg); color: var(--autumn-dark); }
+  #autumn .season-header-text h2 { color: var(--autumn-dark); }
+  #autumn .season-header-text p { color: var(--autumn-mid); }
+  #autumn .month-pill { color: var(--autumn-dark); }
+
+  /* Winter */
+  #winter .season-header { background: var(--blue-light); color: var(--blue-dark); }
+  #winter .season-header-text h2 { color: var(--blue-dark); }
+  #winter .season-header-text p { color: var(--winter-mid); }
+  #winter .month-pill { color: var(--blue-dark); }
+
+  /* CSS SECTION: Footer styles */
+  /* ── FOOTER ── */
+  footer {
+    background: #1a1528;
+    padding: 32px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer p { font-size: 12px; color: white; }
+  footer a { font-size: 13px; color: #AFA9EC; text-decoration: none; }
+  footer a:hover { color: #EEEDFE; }
+
+  /* CSS SECTION: Responsive styles */
+  @media (max-width: 640px) {
+    nav { padding: 0 20px; }
+    .hero { padding: 48px 24px 40px; }
+    .tabs-wrap { padding: 24px 20px 0; }
+    .season-section { padding: 28px 20px 48px; }
+    .season-header { padding: 28px 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .season-icon-big { font-size: 48px; }
+    .flowers-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  @media (max-width: 768px) {
+  .season-icon-big {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HTML SECTION: Navigation -->
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="floria.html">Floraia</a>
+  <a class="nav-back" href="floria.html">← Back to Floraia</a>
+</nav>
+
+<!-- HTML SECTION: Hero section -->
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">✦ Seasonal guide</div>
+  <h1>Flowers in <em>season</em></h1>
+  <p class="hero-sub">Discover which flowers are blooming each season — and which are freshest for gifting right now.</p>
+
+
+</section>
+
+<!-- HTML SECTION: Season tabs -->
+<!-- TABS -->
+<div class="tabs-wrap">
+  <button class="tab-btn active" onclick="showSeason('spring', this)"><span class="tab-icon">🌸</span> Spring</button>
+  <button class="tab-btn" onclick="showSeason('summer', this)"><span class="tab-icon">☀️</span> Summer</button>
+  <button class="tab-btn" onclick="showSeason('autumn', this)"><span class="tab-icon">🍂</span> Autumn</button>
+  <button class="tab-btn" onclick="showSeason('winter', this)"><span class="tab-icon">❄️</span> Winter</button>
+</div>
+
+<!-- HTML SECTION: Spring season block -->
+<!-- SPRING -->
+<section class="season-section active" id="spring">
+  <div class="season-header">
+    <div class="season-header-text">
+      <h2>Spring</h2>
+      <p>The world wakes up again. Spring brings some of the most beloved blooms — delicate, hopeful, and bursting with color after the quiet of winter.</p>
+      <div class="season-months">
+        <span class="month-pill">March</span>
+        <span class="month-pill">April</span>
+        <span class="month-pill">May</span>
+      </div>
+    </div>
+<div class="season-icon-big">
+  <img src="springflower.png" alt="" style="width: 150px; height: 120px; object-fit: contain; transform: scale(1.8) translateY(12px) translateX(-30px);" />
+</div>
+  </div>
+  <div class="flowers-label">In bloom this season</div>
+  <div class="flowers-grid" id="spring-grid"></div>
+</section>
+
+<!-- HTML SECTION: Summer season block -->
+<!-- SUMMER -->
+<section class="season-section" id="summer">
+  <div class="season-header">
+    <div class="season-header-text">
+      <h2>Summer</h2>
+      <p>Long golden days bring bold, sun-loving blooms. Summer flowers are vibrant and abundant — perfect for celebrations and joyful gifting.</p>
+      <div class="season-months">
+        <span class="month-pill">June</span>
+        <span class="month-pill">July</span>
+        <span class="month-pill">August</span>
+      </div>
+    </div>
+  <div class="season-icon-big">
+  <img src="summerflower.png" alt="" style="width: 150px; height: 140px; object-fit: contain; transform: scale(1.8)  translateX(-30px);"  />
+</div>
+  </div>
+  <div class="flowers-label">In bloom this season</div>
+  <div class="flowers-grid" id="summer-grid"></div>
+</section>
+
+<!-- HTML SECTION: Autumn season block -->
+<!-- AUTUMN -->
+<section class="season-section" id="autumn">
+  <div class="season-header">
+    <div class="season-header-text">
+      <h2>Autumn</h2>
+      <p>Rich, warm, and deeply nostalgic. Autumn blooms carry a quiet beauty — earthy tones and lasting elegance as the world begins to slow.</p>
+      <div class="season-months">
+        <span class="month-pill">September</span>
+        <span class="month-pill">October</span>
+        <span class="month-pill">November</span>
+      </div>
+    </div>
+    <div class="season-icon-big">
+  <img src="autumnflowers.png" alt="" style="width: 150px; height: 115px; object-fit: contain; transform: scale(1.8) translateY(15px) translateX(-30px);" />
+</div>
+  </div>
+  <div class="flowers-label">In bloom this season</div>
+  <div class="flowers-grid" id="autumn-grid"></div>
+</section>
+
+<!-- HTML SECTION: Winter season block -->
+<!-- WINTER -->
+<section class="season-section" id="winter">
+  <div class="season-header">
+    <div class="season-header-text">
+      <h2>Winter</h2>
+      <p>Still and serene, winter flowers are rare and precious. They bloom against the cold — a symbol of resilience, purity, and quiet grace.</p>
+      <div class="season-months">
+        <span class="month-pill">December</span>
+        <span class="month-pill">January</span>
+        <span class="month-pill">February</span>
+      </div>
+    </div>
+  <div class="season-icon-big">
+  <img src="winterflowers.png" alt="" style="width: 150px; height: 115px; object-fit: contain; transform: scale(1.8) translateY(15px) translateX(-30px);" />
+</div>
+  </div>
+  <div class="flowers-label">In bloom this season</div>
+  <div class="flowers-grid" id="winter-grid"></div>
+</section>
+
+<!-- HTML SECTION: Footer -->
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Ashley Bautista</p>
+</footer>
+
+<!-- JS SCRIPT BLOCK: Seasonal page behavior -->
+<script>
+// JS SECTION: Seasonal flower data
+const seasonalFlowers = {
+  spring: [
+    { img: 'tulip.png',         name: 'Tulips',            meaning: 'Perfect Love',            tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'daisy.png',         name: 'Daisy',             meaning: 'True Love & Purity',      tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'cblossom.png',      name: 'Cherry Blossom',    meaning: 'Hope & Peace',            tagBg: '#FAEEDA', tagColor: '#633806', tag: 'Joy' },
+    { img: 'lavender.png',      name: 'Lavender',          meaning: 'Calm & Devotion',         tagBg: '#EEEDFE', tagColor: '#3C3489', tag: 'Peace' },
+    { img: 'daffodil.png',      name: 'Daffodil',          meaning: 'Unconditional Love',      tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'primrose.png',      name: 'Primrose',          meaning: 'First Love & Youth',      tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'sweetviolet.png',   name: 'Sweet Violet',      meaning: 'Enduring Love',           tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'anemone.png',       name: 'Anemone',           meaning: 'Sincerity & Protection',  tagBg: '#E1F5EE', tagColor: '#0F6E56', tag: 'Renewal' },
+    { img: 'ablossom.png',      name: 'Apple Blossom',     meaning: 'Hope & Peace',            tagBg: '#EEEDFE', tagColor: '#3C3489', tag: 'Peace' },
+    { img: 'bluehyacinth.png',  name: 'Blue Hyacinth',     meaning: 'Sincerity & Peace',       tagBg: '#EEEDFE', tagColor: '#3C3489', tag: 'Peace' },
+    { img: 'lilyvalley.png',    name: 'Lily of the Valley',meaning: 'Sweetness & Renewal',     tagBg: '#E1F5EE', tagColor: '#0F6E56', tag: 'Renewal' },
+    { img: 'whitetulip.png',    name: 'White Tulips',      meaning: 'Forgiveness & Respect',   tagBg: '#EEEEEE', tagColor: '#37353E', tag: 'Remembrance' },
+  ],
+  summer: [
+    { img: 'redrose.png',           name: 'Red Rose',             meaning: 'Love & Passion',        tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'sunflower.png',         name: 'Sunflower',            meaning: 'Adoration & Loyalty',   tagBg: '#FAEEDA', tagColor: '#633806', tag: 'Joy' },
+    { img: 'lily.png',              name: 'Lilies',               meaning: 'Love & Purity',         tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'peonies.png',           name: 'Peonies',              meaning: 'Romance & Prosperity',  tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'hibiscus.png',          name: 'Hibiscus',             meaning: 'Delicate Beauty',       tagBg: '#FAEEDA', tagColor: '#633806', tag: 'Joy' },
+    { img: 'gerbera.png',           name: 'Gerbera Daisy',        meaning: 'Cheerfulness & Joy',    tagBg: '#FAEEDA', tagColor: '#633806', tag: 'Joy' },
+    { img: 'whitelotus.png',        name: 'Lotus',                meaning: 'Purity & Enlightenment',tagBg: '#EEEDFE', tagColor: '#3C3489', tag: 'Peace' },
+    { img: 'whitecarnation.png',    name: 'White Carnation',      meaning: 'Innocence & Purity',    tagBg: '#EEEEEE', tagColor: '#37353E', tag: 'Remembrance' },
+    { img: 'redpoppy.png',          name: 'Red Poppy',            meaning: 'Peace & Remembrance',   tagBg: '#EEEEEE', tagColor: '#37353E', tag: 'Remembrance' },
+    { img: 'whitepoppy.png',        name: 'White Poppy',          meaning: 'Peace & Remembrance',   tagBg: '#EEEDFE', tagColor: '#3C3489', tag: 'Peace' },
+    { img: 'amaryllis.png',         name: 'Amaryllis',            meaning: 'Pride & Radiant Beauty',tagBg: '#E1F5EE', tagColor: '#0F6E56', tag: 'Renewal' },
+    { img: 'gladioli.png',          name: 'White Gladioli',       meaning: 'Remembrance & Innocence',tagBg:'#EEEEEE', tagColor: '#37353E', tag: 'Remembrance' },
+  ],
+  autumn: [
+    { img: 'carnations.png',           name: 'Carnations',           meaning: 'Love & Fascination',  tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'yellowchrysanthemum.png',  name: 'Yellow Chrysanthemum', meaning: 'Joy & Optimism',       tagBg: '#FAEEDA', tagColor: '#633806', tag: 'Joy' },
+    { img: 'whitechrysanthemum.png',   name: 'White Chrysanthemum',  meaning: 'Grief & Remembrance',  tagBg: '#EEEEEE', tagColor: '#37353E', tag: 'Remembrance' },
+    { img: 'orangemarigold.png',       name: 'Orange Marigold',      meaning: 'Warmth & Optimism',    tagBg: '#EEEEEE', tagColor: '#37353E', tag: 'Remembrance' },
+    { img: 'gladioli.png',             name: 'White Gladioli',       meaning: 'Remembrance',          tagBg: '#EEEEEE', tagColor: '#37353E', tag: 'Remembrance' },
+    { img: 'morningglory.png',         name: 'Morning Glories',      meaning: 'Spiritual Awakening',  tagBg: '#E1F5EE', tagColor: '#0F6E56', tag: 'Renewal' },
+    { img: 'yellowfreesia.png',        name: 'Yellow Freesia',       meaning: 'Friendship & Sweetness',tagBg:'#FAEEDA', tagColor: '#633806', tag: 'Joy' },
+    { img: 'purplehyacinth.png',       name: 'Purple Hyacinth',      meaning: 'Forgiveness & Sorrow', tagBg: '#EEEEEE', tagColor: '#37353E', tag: 'Remembrance' },
+  ],
+  winter: [
+    { img: 'whiterose.png',       name: 'White Rose',       meaning: 'Purity & Innocence',    tagBg: '#EEEDFE', tagColor: '#3C3489', tag: 'Peace' },
+    { img: 'whitepeony.png',      name: 'White Peonies',    meaning: 'Purity & Innocence',    tagBg: '#EEEDFE', tagColor: '#3C3489', tag: 'Peace' },
+    { img: 'sweetviolet.png',     name: 'Sweet Violet',     meaning: 'Enduring Love',         tagBg: '#FBEAF0', tagColor: '#72243E', tag: 'Love' },
+    { img: 'amaryllis.png',       name: 'Amaryllis',        meaning: 'Pride & Radiant Beauty',tagBg: '#E1F5EE', tagColor: '#0F6E56', tag: 'Renewal' },
+    { img: 'whitemagnolia.png',   name: 'White Magnolia',   meaning: 'Purity & Perfection',   tagBg: '#EEEDFE', tagColor: '#3C3489', tag: 'Peace' },
+    { img: 'violet.png',          name: 'Violet',           meaning: 'Modesty & Faithfulness',tagBg: '#EEEDFE', tagColor: '#3C3489', tag: 'Peace' },
+    { img: 'yelloworchid.png',    name: 'Yellow Orchid',    meaning: 'Friendship & Joy',      tagBg: '#FAEEDA', tagColor: '#633806', tag: 'Joy' },
+    { img: 'f-me-not.png',        name: 'Forget-Me-Not',    meaning: 'Devotion & Remembrance',tagBg: '#EEEEEE', tagColor: '#37353E', tag: 'Remembrance' },
+  ]
+};
+
+// JS FUNCTION: renderGrid(season) - render the flower cards for the selected season
+function renderGrid(season) {
+  const grid = document.getElementById(season + '-grid');
+  grid.innerHTML = seasonalFlowers[season].map(f => `
+    <div class="flower-card">
+      <div class="flower-card-img" style="background:${f.tagBg};">
+        <img src="${f.img}" alt="${f.name}" loading="lazy" onerror="this.style.display='none'" />
+      </div>
+      <div class="flower-card-body">
+        <div class="flower-card-name">${f.name}</div>
+        <div class="flower-card-meaning">${f.meaning}</div>
+        <span class="flower-tag" style="background:${f.tagBg};color:${f.tagColor};">${f.tag}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// JS FUNCTION: showSeason(season, btn) - switch the active season section and tab button
+function showSeason(season, btn) {
+  document.querySelectorAll('.season-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(season).classList.add('active');
+  btn.classList.add('active');
+}
+
+// JS INIT: render all season grids on page load
+['spring','summer','autumn','winter'].forEach(renderGrid);
+
+// JS INIT: auto-highlight current season based on current month
+const month = new Date().getMonth();
+const seasonMap = { spring: [2,3,4], summer: [5,6,7], autumn: [8,9,10], winter: [11,0,1] };
+Object.entries(seasonMap).forEach(([s, months]) => {
+  if (months.includes(month)) {
+    document.querySelectorAll('.season-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(s).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      if (btn.textContent.toLowerCase().includes(s)) btn.classList.add('active');
+    });
+  }
+});
+</script>
+</body>
+</html>

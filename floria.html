@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Floraia — The Language of Flowers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Emilys+Candy&display=swap" rel="stylesheet">
+
+
+<!-- CSS STYLE BLOCK -->
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Color/Text Variables */
+  :root {
+    --deep: #1a1528;
+    --ink: #5c6f3c;
+    --dark-pink: #824a48;
+    --purple-light: #7F77DD;
+    --purple-pale: #EEEDFE;
+    --green-dark: #173404;
+    --green-mid: #3B6D11;
+    --green-light: #EAF3DE;
+    --pink-dark: #72243E;
+    --pink-light: #FBEAF0;
+    --amber-dark: #633806;
+    --amber-light: #FAEEDA;
+    --coral-dark: #993C1D;
+    --coral-light: #FAECE7;
+    --sand: #F7F4EF;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --border: rgba(0,0,0,0.1); 
+    --white: #ffffff;
+    --light-green: #fbfdfb;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--sand);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* CSS SECTION: Navigation */
+  nav {
+  position: sticky; top: 0; z-index: 100;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 48px;
+  height: 64px;
+  background: rgba(247,244,239,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { font-style: italic; }
+  .nav-links { display: flex; gap: 32px; list-style: none; justify-content: center;}
+  .nav-links a {
+    font-size: 14px; font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  .nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--ink);
+  transition: width 0.25s ease;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-links a:hover::after {
+  width: 100%;
+}
+  .nav-cta {
+    background: var(--ink);
+    color: var(--purple-pale);
+    border: none; border-radius: 999px;
+    padding: 9px 20px;
+    font-family: var(--sans);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    justify-self: end; 
+  }
+  .nav-cta:hover { background: var(--dark-pink); }
+
+  /* CSS SECTION: Hero banner */
+  .hero {
+    background: url('finalbg.jpg') center/cover no-repeat;
+    padding: 80px 48px 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-items: center;
+    overflow: visible;
+    min-height: 480px;
+    text-align: center;
+  }
+  .hero-content {
+    width: min(100%, 980px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+    justify-content: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.22);
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--white);
+  }
+  .hero h1 {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: clamp(100px, 5vw, 300px);
+    width: min(90%, 900px);
+    max-width: 1000px;
+    font-weight: 500;
+    color: white;
+    line-height: 1.15;
+    margin: 0 auto 20px;
+    text-shadow: 0 3px 24px rgba(0,0,0,0.25);
+  }
+  .hero h1 em {
+    font-family: "Emilys Candy", serif;
+    font-weight: 400;
+    font-style: normal;
+    color:#5c6f3c;
+  }
+  .hero-sub {
+    font-size: 16px; line-height: 1.7;
+    color: white;
+    max-width: 900px;
+    margin: 0 auto 36px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.24);
+  }
+
+  .hero-quote-strip{
+    font-size: 16px; line-height: 1.7;
+    color: white;
+    max-width: 900px;
+    margin: 0 auto 36px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.24);
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 64px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--light-green);
+    color: var(--ink);
+    border: none; border-radius: 999px;
+    padding: 14px 28px;
+    font-family: var(--sans);
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+    justify-content: center;
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--light-green);
+    border: 1px solid var(--light-green);
+    border-radius: 999px;
+    padding: 14px 28px;
+    font-family: var(--sans);
+    font-size: 14px; font-weight: 400;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+.btn-ghost:hover { border-color: var(--light-green); color: var(--ink); }
+
+
+/* Search area */
+
+  .search-section {
+    padding: 48px 48px 0;
+  }
+  .search-wrap {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.06);
+  }
+  .search-label {
+    font-size: 12px; font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .search-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--sand);
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .search-bar:focus-within { border-color: var(--purple-mid); }
+  .search-bar input {
+    border: none; outline: none; background: transparent;
+    font-family: var(--sans);
+    font-size: 16px; color: var(--text);
+    flex: 1;
+  }
+  .search-bar input::placeholder { color: var(--text-muted); }
+  .search-icon { font-size: 18px; color: var(--text-muted); }
+  .mood-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mood-tag {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 400;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .mood-tag:hover { transform: translateY(-1px); }
+  .mood-tag.active { border-color: currentColor; }
+  .mt-love { background: var(--pink-light); color: var(--pink-dark); }
+  .mt-joy { background: var(--amber-light); color: var(--amber-dark); }
+  .mt-peace { background: var(--purple-pale); color: var(--purple-mid); }
+  .mt-new { background: #E1F5EE; color: #0F6E56; }
+
+  /* CSS SECTION: Section wrappers */
+
+  .section { padding: 56px 48px; }
+  .section-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 20px;
+    margin-top: -10px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 28px; font-weight: 500;
+    color: var(--text);
+  }
+  .section-title em { font-style: italic; color: var(--purple-mid); }
+
+  /* CSS SECTION: Flower card grid */
+
+  .flower-grid-wrapper {
+  position: relative;
+}
+
+.flower-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  scroll-snap-type: x mandatory;
+}
+
+.flower-grid::-webkit-scrollbar {
+  display: none; 
+}
+
+.scroll-arrow {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-30%);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  z-index: 10;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.scroll-arrow:hover {
+  background: var(--sand);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.scroll-arrow.left { left: -14px; }
+.scroll-arrow.right { right: -14px; }
+
+
+.flower-card {
+  flex: 0 0 220px;
+  width: 210px;
+  height: 290px;
+  scroll-snap-align: start;
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+  .flower-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+ .flower-card-img {
+  height: 140px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flower-card-img img {
+  width: 70%;
+  height: 90%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.flower-card:hover .flower-card-img img {
+  transform: scale(1.05);
+}
+  .flower-card-body {  padding: 16px;
+  word-break: break-word;
+  overflow-wrap: break-word; }
+  .flower-card-name {
+    font-family: var(--serif);
+    font-size: 17px; font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .flower-card-meaning {
+    font-size: 12px; color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .flower-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500;
+    padding: 4px 10px; border-radius: 999px;
+  }
+
+  /* Featured flower panel */
+
+  .featured {
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 48px;
+    align-items: center;
+    margin: 0 48px 0;
+  }
+  .featured-eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 16px;
+  }
+  .featured h2 {
+    font-family: var(--serif);
+    font-size: 50px; font-weight: 500;
+    color: #EEEDFE;
+    line-height: 1.2;
+    margin-bottom: 30px;  
+    max-width: 500px;   
+  }
+  .featured h2 em { font-style: italic; color:#e6e1a0 }
+  .featured-desc {
+    font-size: 15px; line-height: 1.8;
+    color:  #EEEDFE;
+    margin-bottom: 24px;
+  }
+  .featured-facts { display: flex; gap: 24px; margin-bottom: 32px; }
+  .fact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #e6e1a0; margin-bottom: 4px; }
+  .fact-value { font-size: 14px; color: #EEEDFE; font-weight: 500; }
+  .featured-visual {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 140px;
+    filter: drop-shadow(0 0 60px rgba(127,119,221,0.4));
+    animation: floatA 6s ease-in-out infinite;
+  }
+
+  @keyframes floatA {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-18px);
+    }
+  }
+
+  /* Features cards */
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .feature-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-3px); }
+  .feature-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .feature-card h3 {
+    font-family: var(--serif);
+    font-size: 18px; font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .feature-card p {
+    font-size: 14px; line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .feature-card .feature-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 16px;
+    font-size: 13px; font-weight: 500;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .feature-card:hover .feature-link { gap: 8px; }
+
+
+  /* CSS SECTION: Quiz callout */
+
+  .quiz-section {
+    margin: 0 48px 56px;
+    background:  #b38184;
+    border-radius: 24px;
+    padding: 56px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+  }
+  .quiz-section h2 {
+    font-family: var(--serif);
+    font-size: 36px; font-weight: 500;
+    color: var(--green-dark);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .quiz-section h2 em { font-style: italic; }
+  .quiz-section p { font-size: 15px; color: var(--green-mid); line-height: 1.7; max-width: 420px; }
+
+.quiz-flower-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+.quiz-flower-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: quizFloat 3s ease-in-out infinite;
+}
+
+@keyframes quizFloat {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0px 0px 20px rgba(255,255,255,0.3)); }
+  50%       { transform: translateY(-10px); filter: drop-shadow(0px 0px 30px rgba(255,255,255,0.3)); }
+}
+
+/* RESPONSIVE  */
+
+/* ── TABLET ── */
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+.featured {
+    grid-template-columns: 1fr;
+    margin: 0 32px;
+    padding: 40px 36px;
+  }
+
+  .featured h2 {
+    font-size: 36px;
+    max-width: 100%;
+  }
+
+  .featured-visual {
+    display: none;
+  }
+
+}
+
+@media (max-width: 768px) {
+   .quiz-section {
+    margin: 0 20px 56px;
+    padding: 40px 32px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .quiz-section h2 {
+    font-size: 28px;
+  }
+
+  .quiz-flower-wrap {
+    display: none; 
+  }
+
+
+   .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+   nav {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    padding: 12px 24px;
+    gap: 8px;
+  }
+  .nav-logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nav-cta {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    gap: 20px;
+  }
+
+   .featured {
+    margin: 0 20px;
+    padding: 32px 28px;
+  }
+
+  .featured h2 {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .featured-facts {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+
+
+}
+
+@media (max-width: 480px) {
+    .quiz-section {
+    margin: 0 16px 40px;
+    padding: 32px 24px;
+  }
+
+  .quiz-section h2 {
+    font-size: 24px;
+  }
+
+  .quiz-section p {
+    font-size: 14px;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+    .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+   .featured {
+    margin: 0 16px;
+    padding: 24px 20px;
+  }
+
+  .featured h2 {
+    font-size: 24px;
+  }
+
+  .featured-desc {
+    font-size: 13px;
+  }
+
+}
+
+  /* Modal dialog */
+
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,21,40,0.75);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 24px;
+    width: 100%; max-width: 560px;
+    overflow: hidden;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-header {
+    padding: 32px 32px 24px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-icon { font-size: 56px; margin-bottom: 12px; }
+  .modal h2 {
+    font-family: var(--serif);
+    font-size: 28px; font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .modal-subtitle { font-size: 14px; color: var(--text-muted); }
+  .modal-close {
+    background: var(--sand); border: none;
+    width: 36px; height: 36px; border-radius: 50%;
+    font-size: 18px; cursor: pointer; color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .modal-body { padding: 28px 32px 32px; }
+  .modal-meaning {
+    background: var(--purple-pale);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .modal-meaning-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple-mid); margin-bottom: 6px; font-weight: 500; }
+  .modal-meaning-text { font-family: var(--serif); font-size: 18px; color: var(--ink); font-style: italic; }
+  .modal-desc { font-size: 14px; line-height: 1.8; color: var(--text-muted); margin-bottom: 20px; }
+  .modal-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-fact { background: var(--sand); border-radius: 10px; padding: 14px 16px; }
+  .modal-fact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); font-weight: 500; margin-bottom: 4px; }
+  .modal-fact-val { font-size: 14px; font-weight: 500; color: var(--text); }
+
+   /* Footer */
+
+  footer {
+    background: #1a1528;
+    padding: 32px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer p { font-size: 12px; color: white; }
+  footer a { font-size: 13px; color: #AFA9EC; text-decoration: none; }
+  footer a:hover { color: #EEEDFE; }
+
+  /* CSS SECTION: Responsive breakpoints */
+/* ── TABLET ── */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 48px 32px 0;
+    min-height: unset;
+    position: relative;
+  }
+  .hero h1 { font-size: 64px; width: 100%; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Site navigation -->
+
+<nav>
+  <a class="nav-logo" href="#"><span>Floraia</span></a>
+  <ul class="nav-links">
+    <li><a href="#home" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">Home</a></li>
+    <li><a href="#encyclopedia">Encyclopedia</a></li>
+    <li><a href="#features">Features</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('encyclopedia').scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('search-input').focus(), 500)">Search flowers</button>
+</nav>
+
+<!-- Hero banner -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Floriography — the language of flowers</div>
+    <h1>Every <em>floral</em> has a meaning to tell</h1>
+    <p class="hero-sub">Get to know your favorites, specials, and perfect flowers for your loved ones with Floraia. <br>Explore compilations of flowers with different histories and origins.</br></p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('encyclopedia').scrollIntoView({behavior:'smooth'})">Explore flowers →</button>
+      <button class="btn-ghost" onclick="document.getElementById('quiz-section').scrollIntoView({behavior:'smooth'})">Take the quiz</button>
+    </div>
+  </div>
+
+ <div class="hero-quote-strip">
+  "<i>Where flowers bloom, so does hope."</i> – Lady Bird Johnson
+</div>
+</section>
+
+
+
+<!-- Encyclopedia search area -->
+
+<section class="search-section" id="encyclopedia">
+  <div class="search-wrap">
+    <div class="search-label">Search the encyclopedia</div>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input id="search-input" type="text" placeholder="Search here" oninput="filterFlowers(this.value)" />
+    </div>
+    <div class="mood-filters">
+      <button class="mood-tag mt-love active" onclick="filterMood(this,'love')">💗 Love</button>
+      <button class="mood-tag mt-joy" onclick="filterMood(this,'joy')">☀️ Joy</button>
+      <button class="mood-tag mt-peace" onclick="filterMood(this,'peace')">💜 Peace</button>
+      <button class="mood-tag mt-rem" onclick="filterMood(this,'remembrance')">🕊 Remembrance</button>
+      <button class="mood-tag mt-new" onclick="filterMood(this,'renewal')">🌱 Renewal</button>
+    </div>
+  </div>
+</section>
+
+<!-- Featured flower grid -->
+
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Featured <em>flowers</em></h2>
+  </div>
+
+  <!-- Scroll Arrow -->
+  <div class="flower-grid-wrapper">
+    <button class="scroll-arrow left" onclick="scrollGrid(-1)">‹</button>
+    <div class="flower-grid" id="flower-grid"></div>
+    <button class="scroll-arrow right" onclick="scrollGrid(1)">›</button>
+  </div>
+</section>
+
+
+
+<!-- Flower of the month feature -->
+
+<div class="featured" id="flower-of-the-month">
+  <div>
+    <div class="featured-eyebrow">✦ Flower of the month — May 2026</div>
+    <h2>The <em>Lily of the Valley</em></h2>
+    <p class="featured-desc">Delicate and fragrant, the Lily of the Valley has enchanted cultures for centuries. In Victorian floriography, it symbolized a return to happiness — often gifted to signal that someone's presence made life worth living again.</p>
+    <div class="featured-facts">
+      <div class="fact"><div class="fact-label">Meaning</div><div class="fact-value">Return to happiness</div></div>
+      <div class="fact"><div class="fact-label">Origin</div><div class="fact-value">Europe & Asia</div></div>
+      <div class="fact"><div class="fact-label">Season</div><div class="fact-value">Spring</div></div>
+    </div>
+    <button class="btn-primary" onclick="openModal(featuredFlower)">Read full story →</button>
+  </div>
+  <div class="featured-visual">
+  <img src="flowerofmonth.png" alt="Lily of the Valley" style="width: 300px; height: 300px; object-fit: contain;" />
+</div>
+</div>
+
+<!-- Features cards list -->
+
+<section class="section" id="features">
+  <div class="section-header">
+    <h2 class="section-title">Everything you <em>need</em></h2>
+  </div>
+  <div class="features-grid">
+  <div class="feature-card">
+    <div class="feature-icon">
+      <img src="icon.png" alt="Floriography" style="width:56px; height:56px; object-fit:contain;" />
+    </div>
+    <h3>Floriography</h3>
+    <p>Get to discover more beautiful and astonishing flowers, their meanings, their own kind, their own culture.</p>
+    <a href="https://www.bloomandwild.com/the-blog/floriography-language-of-flowers-meaning" class="feature-link" target="_blank" rel="noopener noreferrer" style="color:#3B6D11;">Browse encyclopedia →</a>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">
+      <img src="bouquet.png" alt="Build a bouquet" style="width:70px; height:70px; object-fit:contain;" />
+    </div>
+    <h3>Build a bouquet</h3>
+    <p>Mix and match flowers to create a digital bouquet for your loved ones.</p>
+    <a href="https://digibouquet.vercel.app/" target="_blank" rel="noopener noreferrer" class="feature-link" style="color:#72243E;">Try it out →</a>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">
+      <img src="seasonal.png" alt="Seasonal guide" style="width:60px; height:60px; object-fit:contain;" />
+    </div>
+    <h3>Seasonal guide</h3>
+    <p>Know what's blooming each month and which flowers are freshest for gifting in any given season.</p>
+    <a href="seasonal.html" class="feature-link" style="color:#993C1D;">See what's in season →</a>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon" style="background:#E1F5EE;">
+      <img src="month.png" alt="Flower of the month" style="width:70px; height:70px; object-fit:contain;" />
+    </div>
+    <h3>Flower of the month</h3>
+    <p>Each month we spotlight one flower with a full story, facts, and its occasion.</p>
+    <a href="#flower-of-the-month" class="feature-link" style="color:#0F6E56;" 
+   onclick="event.preventDefault(); document.getElementById('flower-of-the-month').scrollIntoView({behavior:'smooth', block:'center'})">
+   This month's flower →
+</a>
+  </div>
+</div>
+</section>
+
+
+<!-- Quiz callout section -->
+
+<div class="quiz-section" id="quiz-section">
+  <div>
+    <div class="featured-eyebrow" style="color: #EEEDFE; margin-bottom:16px;">✦ Personality quiz</div>
+    <h2 style="font-family:var(--serif); font-size:36px; font-weight:500; color:#EEEDFE; line-height:1.3; margin-bottom:12px;">What flower <em>are you?</em></h2>
+    <p style="font-size:15px; color:#EEEDFE; line-height:1.7; max-width:400px; margin-bottom:28px;">Answer 5 easy questions about your personality to reveal which flower matches your soul.</p>
+    <a href="quiz.html" class="btn-primary" style="background:white; color:var(--ink); text-decoration:none; display:inline-block;">Take the quiz →</a>
+  </div>
+  <div class="quiz-flower-wrap">
+    <img src="quizflowers.png" alt="quizflower" class="quiz-flower-img">
+  </div>
+</div>
+
+<!-- Page footer -->
+
+<footer>
+  <p>© 2026 Ashley Bautista</p>
+</footer>
+
+<!-- HTML SECTION: Flower detail modal -->
+
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-icon" id="modal-icon">🌹</div>
+        <h2 id="modal-name">Rose</h2>
+        <div class="modal-subtitle" id="modal-scientific">Rosa</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-meaning">
+        <div class="modal-meaning-label">Primary meaning</div>
+        <div class="modal-meaning-text" id="modal-meaning">Love and passion</div>
+      </div>
+      <p class="modal-desc" id="modal-desc">The rose is one of the most universally recognized symbols of love and beauty.</p>
+      <div class="modal-facts">
+        <div class="modal-fact"><div class="modal-fact-label">Origin</div><div class="modal-fact-val" id="modal-origin">—</div></div>
+        <div class="modal-fact"><div class="modal-fact-label">Season</div><div class="modal-fact-val" id="modal-season">—</div></div>
+        <div class="modal-fact"><div class="modal-fact-label">Best for</div><div class="modal-fact-val" id="modal-occasion">—</div></div>
+        <div class="modal-fact"><div class="modal-fact-label">Fun fact</div><div class="modal-fact-val" id="modal-fact">—</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS SCRIPT BLOCK: page interactivity and flower filtering -->
+<script>
+const flowers = [
+  
+
+  // Love
+  { img:'redrose.png', name:'Red Rose', scientific:'Rosa', meaning:'Love & Passion', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'Ancient Persia', season:'Spring–Summer', occasion:'Romance, Anniversaries, Weddings', desc:'The red rose is perhaps the most enduring and universal symbol of love and passion, cherished across cultures and centuries. Its rich, vibrant hue and delicate petals evoke deep emotions, making it timeless emblem of romance, devotion, and desire.', fact:'Roses are possibly one of the oldest flowers.' },
+  { img: 'tulip.png', name:'Tulips', scientific:'Tulipa', meaning:'Perfect love', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'Central Asia', season:'Spring', occasion:'Declarations, romance', desc:'Tulips carry a message of perfect, consuming love. Red tulips are a declaration of love, while yellow tulips once symbolized hopeless love — though today they convey cheerful sunshine.', fact:'Tulip bulbs were once more valuable than gold in Holland.' },
+  { img:'daisy.png', name:'Daisy', scientific:'Bellis perennis', meaning:'True Love & Purity', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'Europe', season:'Early Spring-Early Autumn', occasion:'Birthdays, Baby Showers, Anniversaries', desc:'Daisies have been around for a very long time. In the Old English language, daisies actually used to be called ‘day’s eye’. This is because the petals would close over its yellow centre at night and re-open during the day.', fact:'"She loves me, she loves me not" originated with daisies.' },
+  { img:'carnations.png', name:'Carnations', scientific:'Dianthus caryophyllus', meaning:'Love & Fascination', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'Mediterranean Region', season:'Spring-Autumn', occasion:'Romance, Mothers Day, Anniversaries, Birthdays', desc:'It is widely cultivated for its fringe-petaled flowers, which often have a spicy fragrance, and is used extensively in the floral industry. Carnations are among the most popular commercial cut flowers, being used in floral arrangements, corsages, and boutonnieres.', fact:'They are incredibly resilient, edible, and have been used throughout history to send secret messages.' },
+  { img:'lily.png', name:'Lilies', scientific:'Lilium', meaning:'Love & Purity', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'China and Japan', season:'Spring-Autumn', occasion:'Anniversaries, Weddings, Sympathy, Birthdays', desc:'The true lilies are erect perennial plants with leafy stems, scaly bulbs, usually narrow leaves, and solitary or clustered flowers. The flowers consist of six petal-like segments, which may form the shape of a trumpet, with a more or less elongated tube, as in the Madonna lily (Lilium candidum) and Easter lily (L. longiflorum). ', fact:'Lilies are one of the worlds most popular and ancient flowers, with over 100 species in the Lilium family.' },
+  { img:'peonies.png', name:'Peonies', scientific:'Paeonia', meaning:'Romance & Prosperity', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'China', season:'Spring-Summer', occasion:'Anniversaries, Weddings, Graduation, Mothers Day, New Beginnings', desc:'Peonies date back to 1000 BC, a staggering 4000 years ago! They first appeared in Chinese gardens and reached Japan, who are now major players in producing peonies, by the 8th century. The peony flower was mainly used as a medicine to treat things like headaches and asthma or even to relieve childbirth pain. ', fact:'A single peony plant can thrive for over 100 years.' },
+  { img:'cornflower.png', name:'Cornflower', scientific:'Centaurea cyanus', meaning:'True Love & Hope', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'Mediterranean Region and Southeastern Europe', season:'Late Spring-Early Fall', occasion:'Garden Party, Weddings, Romantic Events, Rustic Gatherings', desc:'Cornflowers are also known as the bachelor’s button, is a hardy annual wildflower native to Europe. It is highly valued for its striking, ruffled, and vibrant blue blooms, and typically grows 1 to 3 feet tall. They thrive in full sun and are popular in gardens and wildflower meadows ', fact:'Cornflowers are edible and possess a mild, slightly sweet, cucumber-like taste.' },
+  { img:'primrose.png', name:'Primrose', scientific:'Primula vulgaris', meaning:'First Love & Youth', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'Western and Southern Europe, Northwest Africa, Southwest Asia', season:'Late Winter-Mid Spring', occasion:'Floral Occasions, Womens Day, Budding Romance', desc:'Primroses have been around for centuries. The primrose is one of the first flowers to bloom in spring. Its name actually comes from the Latin word ‘primus’, which means ‘first’. So, many believe that it has a meaning of youth, renewal and optimism.', fact:'Primroses were rumoured to be Shakespeare’s favourite flower since he featured them in so many of his plays.' },
+  { img:'sweetviolet.png', name:'Sweet Violet', scientific:'Viola odorata', meaning:'Enduring Love & Faithfulness', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'Europe, Western Asia, and Northwest Africa', season:'Late Winter-Spring', occasion:'Romantic Gestures, Expressions of Gratitude', desc:'Sweet Violet is a low, creeping plant with fragrant flowers, usually blue-violet or white. It has a long and rather romantic history in European and Asian folklore: the ancient Greeks first used it to make perfume and the Romans to make wine.', fact:'The flowers and leaves are rich in vitamins. They are frequently candied to decorate cakes or used to flavor pastries, teas, and liquors.' },
+  { img:'daffodil.png', name:'Daffodil', scientific:'Narcissus', meaning:'Unconditional Love & Resilience', mood:'love', tag:'Love', tagBg:'#FBEAF0', tagColor:'#72243E', origin:'Southwestern regions of Europe and North Africa', season:'Late Winter-Mid Spring', occasion:'Anniversaries, March Birthdays', desc:'Daffodils (botanically known as Narcissus) are hardy, spring-blooming perennial flowers belonging to the Amaryllis family. They are universally recognizable by their central, trumpet-shaped "corona" surrounded by six petal-like tepals, and are widely celebrated as symbols of spring, rebirth, and new beginnings.', fact:'Daffodils are the official birth flower for the month of March and symbolize a 10th wedding anniversary.' },
+
+  //Joy
+  { img:'sunflower.png', name:'Sunflower', scientific:'Helianthus annuus', meaning:'Adoration & Loyalty', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'North America', season:'Summer', occasion:'Friendship, Gratitude', desc:'With all their associations with sunshine, it’s no surprise that sunflowers are considered a very positive flowers. Send them to convey emotions like happiness, warmth, luck, adoration, and friendship. They’re the perfect flowers to celebrate a joyous occasion, or to cheer someone up who’s going through a tough time.', fact:'Young sunflowers literally track the sun each day.' },
+  { img:'bluedaisy.png', name:'Blue Daisy', scientific:'Felicia amelloides', meaning:'Trust & Loyalty', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'South Africa', season:'Mid Spring-Autumn', occasion:'Weddings, Birthdays', desc:'Blue daises have a meaning of long-term loyalty and trust so you can send them to a friend, a long-term partner or a family member who you care very much for. These daisies are pretty rare to find but not impossible. They look very similar to asters, which are actually part of the daisy family.', fact:'True blue is one of the rarest colors in the plant kingdom.' },
+  { img:'yellowrose.png', name:'Yellow Rose', scientific:'Rosa foetida', meaning:'Friendship & Joy', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'Middle East', season:'Late Spring-Fall', occasion:'Platonic Relationships, New Beginnings', desc:'Yellow roses are universally known as symbols of friendship, most people give them to each other for their birthdays or to celebrate the love between two good friends. Usually people give each other yellow roses as a symbol of friendship. They’ve been used as a way of saying thank you to someone and yellow roses have long been seen as a sign of well wishes.', fact:'In the past, these flowers were used to represent jealousy, but overtime they came to represent something much happier.' },
+  { img:'hibiscus.png', name:'Hibiscus', scientific:'Hibiscus rosa-sinensis', meaning:'Delicate beauty ', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'Asia', season:'Spring-Late Fall', occasion:'Tropical Celebrations', desc:'Yellow hibiscus flowers carry the warmth of sunshine and embody friendship, happiness, and good fortune. They are perfect for brightening someone’s day, celebrating milestones, or expressing gratitude. In some cultures, yellow hibiscus flowers are seen as omens of prosperity and are used on festive occasions to usher in positivity and success.', fact:'The hibiscus blooms for only one day before falling.' },
+  { img:'yellowchrysanthemum.png', name:'Yellow Chrysanthemum', scientific:'Chrysanthemum x morifolium', meaning:'Joy & Optimism', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'East Asia', season:'Fall', occasion:'Mother’s Day, Birthdays', desc:'Yellow chrysanthemums (or "mums") are vibrant, autumn-blooming perennials belonging to the Asteraceae (daisy) family. Known for their dense, layered petals and distinct shapes—ranging from simple daisies to dense pompoms—they symbolize joy, friendship, and longevity.', fact:'First cultivated in China as a flowering herb as early as the 15th century B.C.' },
+  { img:'yelloworchid.png', name:'Yellow Orchid', scientific:'Phalaenopsis spp', meaning:'Friendship & Joy', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'Tropical Asia', season:'all, Winter, Spring', occasion:'Birthdays, Housewarmings, Graduations', desc:'Yellow orchids are vibrant, elegant flowers that feature soft golden tones ranging from pale buttercream to rich sunshine hues, often with striking pink or magenta centers. Symbolizing joy, friendship, and new beginnings, these uplifting plants bring a warm and cheerful vibe to any indoor space.', fact:'Yellow orchids (like the popular Phalaenopsis) are non-toxic, making them perfectly safe to keep in homes with cats and dogs.' },
+  { img:'yellowtulip.png', name:'Yellow Tulips', scientific:'Tulipa gesneriana', meaning:'Happiness & Hope', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'Central Asia', season:'Late Spring', occasion:'Graduations, Thank-you Gestures, Birthdays', desc:'One of the reasons yellow tulips are so popular is their ability to lift the spirits. The color yellow is often associated with happiness, optimism, and positivity, and these cheerful blooms bring those feelings to life. Whether planted en masse in a garden bed, arranged in a vase on a dining table, or given as a gift, yellow tulips are sure to bring a smile to anyone’s face.', fact:'The name "tulip" comes from the Turkish word tülbent, meaning turban—a nod to the flower’s folded, blooming shape.' },
+  { img:'gerbera.png', name:'Gerbera Daisy', scientific:'Gerbera jamesonii', meaning:'Cheerfulness & Joy', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'South Africa', season:'Spring-Autumn', occasion:'Almost Any Celebrations', desc:'Gerbera daisies are vibrant, daisy-like flowers known for their large blooms and cheerful colors. Native to South Africa, they feature bold ray petals surrounding a contrasting central disk, sitting atop long, leafless, and fuzzy stems that rise above a low rosette of dark green leaves.', fact:' Unlike most plants that release oxygen only during the day, gerbera daisies release oxygen at night.' },
+  { img:'yellowfreesia.png', name:'Yellow Freesia', scientific:'Freesia hybrida', meaning:'Friendship & Sweetness', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'South Africa', season:'Spring-Early Summer', occasion:'Housewarmings, Graduations', desc:'Yellow freesias are vibrant, fragrant flowers known for their delicate, trumpet-shaped blooms that grow in a horizontal line along one side of an arching stem. Symbolizing friendship, optimism, and joy, these sunny blooms feature bright grassy foliage and emit a sweet, citrus-like fragrance.', fact:'They feature 5 to 10 trumpet-shaped blossoms that open gradually in a gentle arch on one side of a slender, wiry stem.' },
+  { img:'cblossom.png', name:'Cherry Blossom', scientific:'Prunus serrulata', meaning:'Hope & Peace', mood:'joy', tag:'Joy', tagBg:'#FAEEDA', tagColor:'#633806', origin:'The Himalayas', season:'Spring', occasion:'Spring Weddings, Cultural Celebrations', desc:'The cherry blossom (桜, sakura) is Japan’s unofficial national flower. It has been celebrated for many centuries and holds a prominent position in Japanese culture. There are dozens of cherry tree varieties in Japan, most of which bloom for just a few days in spring. The seasonal spectacle is celebrated with hanami (cherry blossom viewing) parties under the trees.', fact:'Although unoffical, sakura is widely considered Japan’s national flower.' },
+
+  //Peace
+  { img:'lavender.png', name:'Lavender', scientific:'Lavandula', meaning:'Calm & Devotion', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'Mediterranean', season:'Summer', occasion:'Serenity, Healing', desc:'Lavender has been prized for millennia for its calming fragrance and healing properties. It represents grace, serenity, and the devotion that comes with long-lasting love.', fact:'Romans used lavender to scent bath water — the name comes from "lavare" (to wash).' },
+  { img:'peacelily.png', name:'Peace Lily', scientific:'Spathiphyllum spp.', meaning:'Peace & Purity', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'Central and South America', season:'Spring & Early Summer', occasion:'Sympathy, Funerals, New Beginnings', desc:'The peace lily (Spathiphyllum) is a popular, low-maintenance evergreen tropical plant native to the Americas and Southeast Asia. It is highly valued for its striking, glossy dark-green leaves and signature blooms that consist of a white, petal-like leaf (spathe) wrapped around a cream-colored spike.', fact:'The famous white, flag-like petal is actually a modified leaf called a spathe.' },
+  { img:'whiterose.png', name:'White Rose', scientific:'Rosa × alba', meaning:'Purity & Innocence', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'Central Asia and China', season:'Spring, Early Fall, Mid-Summer', occasion:'Weddings, Christenings, Graduations, Memorials', desc:'A white rose is a timeless flower characterized by pristine, unblemished white petals and lush green foliage. Known for their soft texture and delicate, sweet fragrance, these blooms symbolize purity, innocence, and new beginnings.', fact:' White roses were believed to have been created when Aphrodite, the goddess of love.' },
+  { img:'whitepeony.png', name:'White Peonies', scientific:'Paeonia lactiflora', meaning:'Purity & Innocence', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'China', season:'Late Spring-Early Summer', occasion:'Weddings, Apologies, New Beginnings', desc:'White peonies (Paeonia) are beloved, long-lived perennials featuring lush, ruffled blooms that measure up to 7 inches across. Characterized by a sweet fragrance and snow-white or creamy-ivory petals, they are popular for romantic arrangements and weddings.', fact:' In China, the peony is historically known as the “King of Flowers”.' },
+  { img:'whitepoppy.png', name:'White Poppy', scientific:'Papaver somniferum', meaning:'Peace & Remembrance', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'United Kingdom', season:'Late Spring-Mid Summer', occasion:'Remembrance Day', desc:'The white poppy is a delicate flower distinguished by its paper-thin, crinkled white petals and pale green or yellow center. Culturally, it acts as a universal symbol of peace and remembrance, honoring all victims of war—both civilian and military—while challenging militarism. ', fact:'The tiny, round white poppy seeds possess a distinct nutty flavor and are a staple ingredient in various savory and sweet pastries.' },
+  { img:'ablossom.png', name:'Apple Blossom', scientific:'Malus domestica', meaning:'Hope & Peace', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'Kazakhstan', season:'Early to Mid Spring', occasion:'Spring Weddings, Anniversary Celebrations', desc:'Apple blossoms are delicate, highly fragrant spring flowers that appear on apple trees. Ranging in color from deep pink to pristine white, these five-petaled blossoms emerge in clusters. They are vital for pollination and serve as the beautiful precursors to the fruit. ', fact:'Apple blossoms grow in clusters of 4 to 6. The center bud, known as the "king bloom".' },
+  { img:'bluehyacinth.png', name:'Blue Hyacinth', scientific:'Hyacinthus orientalis', meaning:'Sincerity & Peace', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'Eastern Mediterranean and Western Asia', season:'Mid Spring', occasion:'Anniversaries, Apologies, Appreciation', desc:'The blue hyacinth (Hyacinthus orientalis) is a popular spring-blooming bulb prized for its intense, sweet fragrance and dense clusters of star-shaped or tubular flowers. Emerging on upright, leafless stems, they come in shades ranging from soft pastel to deep violet-blue and symbolize sincerity.', fact:'They have a strong, sweet, and slightly spicy scent and are highly prized in the perfume industry.' },
+  { img:'whitelotus.png', name:'Lotus', scientific:'Nelumbo nucifera', meaning:'Purity & Enlightenment', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'India & Egypt', season:'Summer', occasion:'Spirituality, Meditation', desc:'The lotus flower, with its stunning petals and serene presence, holds profound significance across various cultures and traditions. Known scientifically as Nymphaea, this aquatic bloom thrives in muddy waters, emerging as a symbol of purity and enlightenment. With different varieties like the sacred lotus (Nelumbo nucifera) and the blue lotus (Nymphaea caerulea), the lotus flower’s meaning varies widely, reflecting its diverse roles in mythology, religion, and art.', fact:'Lotus seeds can remain dormant for over 1,000 years and still germinate.' },
+  { img:'whitemagnolia.png', name:'White Magnolia', scientific:'Magnolia grandiflora', meaning:'Purity & Perfection', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'China', season:'Late Winter-Early Summer', occasion:'Weddings', desc:'White magnolias are ancient, elegant flowering trees and shrubs renowned for their luminous white blossoms, captivating fragrance, and lush foliage. Symbolizing purity, dignity, and nobility, they are popular across both deciduous and evergreen varieties used for landscaping and ornamental gardens. ', fact:'Magnolias have a fossil record dating back over 100 million years.' },
+  { img:'violet.png', name:'Violet', scientific:'genus Viola', meaning:'Modesty & Faithfulness', mood:'peace', tag:'Peace', tagBg:'#EEEDFE', tagColor:'#3C3489', origin:'Europe, Asia, & North America', season:'Early-Mid Spring', occasion:'Spirituality, Meditation', desc:'Violets are charming, low-growing plants in the genus Viola (family Violaceae) known for their heart-shaped leaves and distinctive five-petaled blossoms. . Thriving in temperate climates, they bloom primarily in early spring and are highly valued in gardens, perfumery, and even culinary uses. ', fact:'Both the leaves and petals of true violets are edible. A half-cup of violet petals contains as much Vitamin C as three oranges.' },
+
+  //Remembrance
+    { img:'f-me-not.png', name:'Forget-Me-Not', scientific:'Myosotis', meaning:'Devotion & Remembrance', mood:'remembrance', tag:'Remembrance', tagBg:'#EEEEEE', tagColor:'#37353E', origin:'Europe, Asia, & North America', season:'Fall-Early Spring', occasion:'Commemorate Loved Ones, Anniversaries', desc:'Forget-me-nots (Myosotis) are charming, low-growing herbaceous plants famous for their small, delicate, five-petaled blooms. While best known for their vibrant sky-blue petals surrounding a yellow center, they also bloom in pink and white. The flowers appear in clusters that unroll as they bloom. ', fact:'Many species start as pink or white buds and turn distinctively blue as they mature and open.' },
+    { img:'redpoppy.png', name:'Red Poppy', scientific:'Papaver rhoeas', meaning:'Peace & Remembrance', mood:'remembrance', tag:'Remembrance', tagBg:'#EEEEEE', tagColor:'#37353E', origin:'Mediterranean, North Africa, & temperate Eurasia', season:'Late Spring-Early Summer', occasion:'Commemorate Loved Ones, Memorial Day', desc:'The red poppy (most commonly Papaver rhoeas, or Flanders poppy) is a delicate, showy wildflower known for its vivid scarlet petals and dark center. It is highly regarded in gardening for its resilient, self-seeding nature, and is universally recognized as a powerful, enduring symbol of remembrance. ', fact:'Poppy seeds can lie dormant in the soil for years. ' },
+    { img:'whitechrysanthemum.png', name:'White Chrysanthemum', scientific:'Chrysanthemum × morifolium', meaning:'Grief & Remembrance', mood:'remembrance', tag:'Remembrance', tagBg:'#EEEEEE', tagColor:'#37353E', origin:'China', season:'Late Summer-Mid Fall', occasion:'Commemorate Loved Ones, Memorials, Funerals', desc:'The white chrysanthemum is a classic, elegant perennial belonging to the Asteraceae family. Renowned for its stunning, multi-layered, pure white blooms and rich cultural symbolism, this adaptable plant features lush green foliage and is commonly used in both delicate floral arrangements and traditional herbal remedies. ', fact:' Chrysanthemums as a whole are the official birth flower for the month of November.' },
+    { img:'purplehyacinth.png', name:'Purple Hyacinth', scientific:'Hyacinthus orientalis', meaning:'Forgiveness & Sorrow', mood:'remembrance', tag:'Remembrance', tagBg:'#EEEEEE', tagColor:'#37353E', origin:'Turkey, Syria, Lebanon, & Israel', season:'Early-Mid Spring', occasion:'Commemorate Loved Ones, Memorials, Apologies', desc:'Purple hyacinths (Hyacinthus orientalis) are spring-blooming perennials famous for their dense, star-shaped floral spikes and intense, sweet fragrance. They range in color from soft lavender to deep amethyst, and traditionally symbolize sorrow, forgiveness, or deep regret.', fact:' Their vibrant colors and sweet nectar attract bees, butterflies, and hummingbirds to the garden. ' },
+    { img:'whitetulip.png', name:'White Tulips', scientific:'Tulipa', meaning:'Forgiveness & Respect', mood:'remembrance', tag:'Remembrance', tagBg:'#EEEEEE', tagColor:'#37353E', origin:'Central Asia', season:'Spring', occasion:'Sympathy Gestures, Formal Celebrations', desc:'White tulips are elegant, cup-shaped spring flowers that feature six pristine, milky-white petals and a smooth texture. They rise on sturdy green stems, flanked by long, waxy, parallel-veined leaves, and are highly prized for symbolizing purity, peace, forgiveness, and new beginnings. ', fact:'In many cultures, they are the go-to flower for expressing a sincere apology or asking for forgiveness.' },
+    { img:'whitecarnation.png', name:'White Carnation', scientific:'Dianthus caryophyllus', meaning:'Innocence & Purity', mood:'remembrance', tag:'Remembrance', tagBg:'#EEEEEE', tagColor:'#37353E', origin:'Mediterranean Region', season:'Late Spring-Summer', occasion:'Sympathy, Remembrance, Weddings', desc:'White carnations (Dianthus caryophyllus) are elegant, long-lasting flowers celebrated for their snowy, ruffled petals and subtly spicy, clove-like fragrance. Symbolizing pure love, innocence, and good luck, they are a favorite choice for weddings, christenings, and memorial arrangements. ', fact:'They are entirely edible and are often used to decorate cakes and salads or to add flavor to alcoholic beverages.' },
+    { img:'orangemarigold.png', name:'Orange Marigold', scientific:'Tagetes erecta', meaning:'Warmth & Optimism', mood:'remembrance', tag:'Remembrance', tagBg:'#EEEEEE', tagColor:'#37353E', origin:'Mexico and Central America', season:'Late Spring-Autumn', occasion:'Spiritual Connection, Weddings', desc:'Orange marigolds are bright, sun-loving annuals known for their vivid, deeply ruffled blossoms and distinctly aromatic, pest-repelling foliage. Ranging from petite French varieties to large, globe-shaped African blooms, they are popular choices for both vibrant garden borders and cultural celebrations. ', fact:'In Mexico, the bright orange Mexican marigold (Tagetes erecta) is known as the flor de muerto (flower of the dead).' },
+    { img:'gladioli.png', name:'White Gladioli', scientific:'Gladiolus', meaning:'Remembrance & Innocence', mood:'remembrance', tag:'Remembrance', tagBg:'#EEEEEE', tagColor:'#37353E', origin:'South Africa', season:'Mid Summer-Early Fall', occasion:'Funerals, Religious Ceremonies', desc:'White gladioli (sword lilies) are striking, tall perennial plants known for their impressive, funnel-shaped flowers that bloom closely along a single, erect stem. Prized for their elegance, they feature large, pure white blossoms—often with ruffled edges—and sword-like green foliage. They symbolize purity, sincerity, and remembrance. ', fact:'These flowers grow from underground bulb-like structures called corms rather than true bulbs.' },
+
+    //Renewal
+    { img:'amaryllis.png', name:'Amaryllis', scientific:'genus Hippeastrum', meaning:'Pride & Radiant Beauty', mood:'renewal', tag:'Renewal', tagBg:'#E1F5EE', tagColor:'#0F6E56', origin:'South Africa', season:'Late Spring-Early Summer', occasion:'Holidays, Milestones', desc:'Amaryllis (scientifically known as Hippeastrum) are popular ornamental, bulbous perennial plants native to Central and South America. Renowned for their spectacular indoor winter blooms, they are instantly recognized by their large, trumpet-shaped flowers, sturdy leafless stalks, and vibrant colors.', fact:'Other names for the amaryllis flower are "naked ladies" and "belladonna lilies".' },
+    { img:'lilyvalley.png', name:'Lily of the Valley', scientific:'Convallaria majalis', meaning:'Sweetness & Renewal', mood:'renewal', tag:'Renewal', tagBg:'#E1F5EE', tagColor:'#0F6E56', origin:'Eurasia & Eastern North America', season:'Mid-Late Spring', occasion:'Weddings, Birthdays, Christening', desc:'Lily of the valley (Convallaria majalis) is a popular, sweetly scented woodland perennial. It is easily recognized by its arching stems lined with nodding, bell-shaped white flowers and paired, broad green leaves. It spreads rapidly via underground roots, forming dense, lush carpets beneath trees and in shady gardens. t is a traditional and highly favored flower for bridal bouquets, famously carried by royals like Kate Middleton, Grace Kelly, and Queen Victoria.', fact:'It is one of the official birth flowers for the month of May.' },
+    { img:'anemone.png', name:'Anemone', scientific:'Anemone', meaning:'Sincerity & Protection', mood:'renewal', tag:'Renewal', tagBg:'#E1F5EE', tagColor:'#0F6E56', origin:'Mediterranean Region', season:'Spring-Early Fall', occasion:'Weddings, Baby Showers, Life Changes', desc:'White anemone flowers are elegant, poppy-like blooms characterized by delicate, silky petals that frame a bold, contrasting central "eye". Though most famous for their stark black centers, these flowers—which are actually petal-less and rely on specialized sepals to provide their shape—symbolize purity, peace, and sincerity.', fact:'Anemones are sensitive to light and temperature. ' },
+    { img:'morningglory.png', name:'Morning Glories', scientific:'genus Ipomoea', meaning:'Mortality & Spiritual Awakening', mood:'renewal', tag:'Renewal', tagBg:'#E1F5EE', tagColor:'#0F6E56', origin:'America & Asia', season:'Early Summer-First Frost', occasion:'Fresh Starts, Spiritual Gatherings', desc:'Morning glories are fast-growing, vining plants belonging to the genus Ipomoea. Famous for their vibrant, trumpet-shaped blooms that unfurl in the early morning sunshine and wither by the afternoon, these plants feature heart-shaped leaves and thrive in warm, sunny climates across the globe.', fact:'The blooms unfurl at sunrise and often begin to curl and wither by midday, staying closed on cloudy days.' }
+   
+];
+
+// Flower of the month
+const featuredFlower = flowers[39];
+
+let activeFilter = 'love';  
+
+// JS FUNCTION: renderGrid(list) - creates flower cards for the visible grid
+function renderGrid(list) {
+  const grid = document.getElementById('flower-grid');
+  if (!list.length) {
+    grid.innerHTML = '<p style="color:var(--text-muted);font-size:14px;grid-column:1/-1;padding:24px 0;">No flowers found. Try a different search.</p>';
+    return;
+  }
+  grid.innerHTML = list.map(f => `
+    <div class="flower-card" onclick='openModal(${JSON.stringify(f)})'>
+      <div class="flower-card-img" style="background:${f.tagBg};">
+        <img src="${f.img}" alt="${f.name}" loading="lazy"
+             onerror="this.style.display='none'" />
+      </div>
+      <div class="flower-card-body">
+        <div class="flower-card-name">${f.name}</div>
+        <div class="flower-card-meaning">${f.desc.substring(0,72)}…</div>
+        <span class="flower-tag" style="background:${f.tagBg};color:${f.tagColor};">${f.meaning}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// JS FUNCTION: filterMood(el, mood) - update mood filter state and refresh list
+function filterMood(el, mood) {
+  activeFilter = mood;
+  document.querySelectorAll('.mood-tag').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('search-input').value = '';   // ← clears the search bar
+  applyFilters('', mood);                                // ← passes empty string so mood filter takes over
+}
+
+// JS FUNCTION: filterFlowers(q) - handle text search input and apply filters
+function filterFlowers(q) {
+  applyFilters(q, q.trim() ? null : activeFilter);
+}
+
+// JS FUNCTION: applyFilters(q, mood) - filter flower list by search term or mood tag
+function applyFilters(q, mood) {
+  let list = flowers;
+  if (q.trim()) {
+    const term = q.toLowerCase();
+    list = list.filter(f =>
+  f.name.toLowerCase().includes(term) ||
+  f.meaning.toLowerCase().includes(term) ||
+  f.origin.toLowerCase().includes(term) ||
+  f.desc.toLowerCase().includes(term) ||
+  f.mood.toLowerCase().includes(term) ||
+  f.tag.toLowerCase().includes(term)
+);
+  } else if (mood) {        
+    list = list.filter(f => f.mood === mood);
+  }
+  renderGrid(list);
+}
+
+// JS FUNCTION: openModal(f) - display modal details for a selected flower
+function openModal(f) {
+  // swap emoji for image
+  document.getElementById('modal-icon').innerHTML =
+    `<img src="${f.img}" alt="${f.name}"
+          style="width:80px;height:80px;object-fit:cover;border-radius:12px;" />`;
+  document.getElementById('modal-name').textContent = f.name;
+  document.getElementById('modal-scientific').textContent = f.scientific;
+  document.getElementById('modal-meaning').textContent = f.meaning;
+  document.getElementById('modal-desc').textContent = f.desc;
+  document.getElementById('modal-origin').textContent = f.origin;
+  document.getElementById('modal-season').textContent = f.season;
+  document.getElementById('modal-occasion').textContent = f.occasion;
+  document.getElementById('modal-fact').textContent = f.fact;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// JS FUNCTION: closeModal() - hide the flower modal and restore page scroll
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// JS EVENT: close modal when Escape key is pressed
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// JS INIT: initial render of love-themed flower cards
+renderGrid(flowers.filter(f => f.mood === 'love'));
+
+// JS FUNCTION: scrollGrid(dir) - move the featured flower carousel left or right
+function scrollGrid(dir) {
+  const grid = document.getElementById('flower-grid');
+  grid.scrollBy({ left: dir * 440, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

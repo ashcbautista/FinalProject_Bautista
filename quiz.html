@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Floraia — What Flower Are You?</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Emilys+Candy&display=swap" rel="stylesheet">
+
+<!-- CSS STYLE BLOCK: page styling -->
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* CSS SECTION: Global variables */
+  :root {
+    --deep: #1a1528;
+    --ink: #5c6f3c;
+    --dark-pink: #824a48;
+    --purple-light: #7F77DD;
+    --purple-pale: #EEEDFE;
+    --green-dark: #173404;
+    --green-mid: #3B6D11;
+    --green-light: #EAF3DE;
+    --pink-dark: #72243E;
+    --pink-light: #FBEAF0;
+    --amber-dark: #633806;
+    --amber-light: #FAEEDA;
+    --coral-dark: #993C1D;
+    --coral-light: #FAECE7;
+    --sand: #F7F4EF;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --border: rgba(0,0,0,0.1);
+    --white: #ffffff;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  /* CSS SECTION: Base page styles */
+  body {
+    font-family: var(--sans);
+    background: var(--sand);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* CSS SECTION: Navigation styles */
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { font-style: italic; }
+  .nav-back {
+    font-size: 13px; color: var(--text-muted);
+    text-decoration: none; font-weight: 400;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--ink); }
+
+  /* CSS SECTION: Hero banner styles */
+  /* ── HERO BANNER ── */
+  .quiz-hero {
+    background: #b38184;
+    padding: 64px 48px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quiz-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(127,119,221,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(130,74,72,0.15) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .quiz-hero-eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color:  #EEEDFE;
+    margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .quiz-hero-eyebrow::before, .quiz-hero-eyebrow::after {
+    content: ''; display: inline-block;
+    width: 24px; height: 1px;
+    background:  #EEEDFE;
+  }
+  .quiz-hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 500;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .quiz-hero h1 em {
+    font-family: 'Emilys Candy', serif;
+    font-style: normal;
+    color: #e6e1a0;
+  }
+  .quiz-hero-sub {
+    font-size: 15px; line-height: 1.7;
+    color: #EEEDFE;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* CSS SECTION: Progress tracker styles */
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    max-width: 680px;
+    margin: 48px auto 0;
+    padding: 0 24px;
+  }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .progress-track {
+    height: 4px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--ink);
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+  .step-dots {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 12px;
+  }
+  .step-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.12);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .step-dot.active { background: var(--ink); transform: scale(1.25); }
+  .step-dot.done { background: var(--ink); opacity: 0.4; }
+
+  /* CSS SECTION: Quiz card styles */
+  /* ── QUIZ CARD ── */
+  .quiz-wrap {
+    max-width: 680px;
+    margin: 40px auto 80px;
+    padding: 0 24px;
+  }
+  .quiz-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 48px 48px 40px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.07);
+    animation: cardIn 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .q-number {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .q-text {
+    font-family: var(--serif);
+    font-size: 26px; font-weight: 500;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 32px;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .option-btn {
+    background: var(--sand);
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    padding: 18px 20px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--sans);
+  }
+  .option-btn:hover {
+    border-color: var(--ink);
+    background: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  }
+  .option-btn.selected {
+    border-color: var(--ink);
+    background: var(--green-light);
+  }
+  .option-emoji { font-size: 22px; margin-bottom: 8px; display: block; }
+  .option-label {
+    font-size: 14px; font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .option-sub {
+    font-size: 12px; color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .quiz-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .btn-prev {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-family: var(--sans);
+    font-size: 13px; color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-prev:hover { border-color: var(--text-muted); color: var(--text); }
+  .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; }
+  .btn-next {
+    background: var(--ink);
+    color: #EAF3DE;
+    border: none; border-radius: 999px;
+    padding: 12px 28px;
+    font-family: var(--sans);
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-next:hover { background: var(--dark-pink); transform: translateY(-1px); }
+  .btn-next:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  /* CSS SECTION: Quiz card styles */
+  /* ── RESULT ── */
+  .result-card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.07);
+    animation: cardIn 0.5s cubic-bezier(0.4,0,0.2,1);
+    display: none;
+  }
+  .result-card.show { display: block; }
+  .result-header {
+    background: var(--ink);
+    padding: 48px 48px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .result-eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .result-flower-img {
+    width: 140px; height: 140px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    display: block;
+    filter: drop-shadow(0 8px 32px rgba(0,0,0,0.25));
+    animation: floatA 5s ease-in-out infinite;
+  }
+  @keyframes floatA {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .result-name {
+    font-family: var(--serif);
+    font-size: 42px; font-weight: 500;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .result-scientific {
+    font-size: 13px; color: var(--text-muted); 
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .result-meaning-pill {
+    display: inline-block;
+    background: rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.1);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 13px; font-weight: 500;
+  }
+  .result-body { padding: 40px 48px; }
+  .result-match-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .result-why {
+    font-family: var(--serif);
+    font-size: 19px; font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 20px;
+    padding-left: 16px;
+    border-left: 3px solid var(--ink);
+  }
+  .result-desc {
+    font-size: 14px; line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .result-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .result-fact {
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .result-fact-label {
+    font-size: 10px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .result-fact-val {
+    font-size: 14px; font-weight: 500;
+    color: var(--text);
+  }
+  .result-actions {
+    display: flex; gap: 12px;
+  }
+  .btn-retake {
+    background: var(--sand);
+    border: none; border-radius: 999px;
+    padding: 13px 24px;
+    font-family: var(--sans);
+    font-size: 13px; font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-retake:hover { background: #ece9e3; }
+  .btn-home {
+    background: var(--ink);
+    color: #EAF3DE;
+    border: none; border-radius: 999px;
+    padding: 13px 24px;
+    font-family: var(--sans);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex; align-items: center;
+  }
+  .btn-home:hover { background: var(--dark-pink); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 20px; }
+    .quiz-hero { padding: 48px 24px 40px; }
+    .quiz-wrap { padding: 0 16px; }
+    .quiz-card { padding: 32px 24px 28px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .result-body { padding: 28px 24px; }
+    .result-header { padding: 36px 24px 32px; }
+    .result-facts { grid-template-columns: 1fr 1fr; }
+    .result-actions { flex-direction: column; }
+  }
+
+   /* CSS SECTION: Footer styles */
+   /* ── FOOTER ── */
+  footer {
+    background: #1a1528;
+    padding: 32px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer p { font-size: 12px; color: white; }
+  footer a { font-size: 13px; color: #AFA9EC; text-decoration: none; }
+  footer a:hover { color: #EEEDFE; }
+
+
+</style>
+</head>
+<body>
+
+<!-- HTML SECTION: Navigation -->
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html"><span>Floraia</span></a>
+  <a class="nav-back" href="floria.html">← Back to Floraia</a>
+</nav>
+
+<!-- HTML SECTION: Hero banner -->
+<!-- HERO -->
+<section class="quiz-hero">
+  <div class="quiz-hero-eyebrow">✦ Personality quiz</div>
+  <h1>What flower <em>are you?</em></h1>
+  <p class="quiz-hero-sub">Answer 5 easy questions to know which flower from our encyclopedia matches your soul.</p>
+
+  
+</section>
+
+<!-- HTML SECTION: Quiz progress tracker -->
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progress-area">
+  <div class="progress-meta">
+    <span id="progress-label">Question 1 of 5</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+  <div class="step-dots" id="step-dots"></div>
+</div>
+
+<!-- HTML SECTION: Quiz questions panel -->
+<!-- QUIZ -->
+<div class="quiz-wrap">
+  <div class="quiz-card" id="quiz-card">
+    <div class="q-number" id="q-number">Question 1 of 5</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="quiz-actions">
+      <button class="btn-prev" id="btn-prev" onclick="prevQ()" disabled>← Back</button>
+      <button class="btn-next" id="btn-next" onclick="nextQ()" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- HTML SECTION: Quiz result card -->
+  <!-- RESULT -->
+  <div class="result-card" id="result-card">
+    <div class="result-header">
+      <div class="result-eyebrow">✦ Your flower match</div>
+      <img id="res-img" class="result-flower-img" src="" alt="" />
+      <div class="result-name" id="res-name"></div>
+      <div class="result-scientific" id="res-scientific"></div>
+      <div class="result-meaning-pill" id="res-meaning"></div>
+    </div>
+    <div class="result-body">
+      <div class="result-match-label">Why you matched</div>
+      <div class="result-why" id="res-why"></div>
+      <p class="result-desc" id="res-desc"></p>
+      <div class="result-facts">
+        <div class="result-fact"><div class="result-fact-label">Origin</div><div class="result-fact-val" id="res-origin"></div></div>
+        <div class="result-fact"><div class="result-fact-label">Season</div><div class="result-fact-val" id="res-season"></div></div>
+        <div class="result-fact"><div class="result-fact-label">Best for</div><div class="result-fact-val" id="res-occasion"></div></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn-retake" onclick="retake()">↺ Retake quiz</button>
+        <a class="btn-home" href="floria.html">Explore more flowers →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HTML SECTION: Page footer -->
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Ashley Bautista</p>
+</footer>
+
+<!-- JS SCRIPT BLOCK: quiz logic and result handling -->
+<script>
+// ── QUESTIONS ──
+// JS SECTION: Quiz questions data
+const questions = [
+  {
+    text: "When life gets overwhelming, what do you naturally reach for?",
+    options: [
+      { emoji: "", label: "Solitude & reflection", sub: "You need quiet time to recharge and process", scores: { peace: 3, remembrance: 1 } },
+      { emoji: "", label: "The people I love", sub: "Connection and warmth bring you back to yourself", scores: { love: 3, joy: 1 } },
+      { emoji: "", label: "Nature or movement", sub: "Fresh air and walking clears your mind", scores: { renewal: 3, peace: 1 } },
+      { emoji: "", label: "Creative expression", sub: "Making something helps you process everything", scores: { joy: 2, renewal: 2 } }
+    ]
+  },
+  {
+    text: "How do the people closest to you describe you?",
+    options: [
+      { emoji: "", label: "The warm one", sub: "You light up every room you walk into", scores: { joy: 3, love: 1 } },
+      { emoji: "", label: "The calm one", sub: "Your presence soothes even the most anxious souls", scores: { peace: 3, remembrance: 1 } },
+      { emoji: "", label: "The grounded one", sub: "You're steady, reliable, and deeply rooted", scores: { renewal: 2, remembrance: 2 } },
+      { emoji: "", label: "The passionate one", sub: "You feel everything deeply and love fiercely", scores: { love: 3, joy: 1 } }
+    ]
+  },
+  {
+    text: "Which season do you feel most alive in?",
+    options: [
+      { emoji: "", label: "Spring", sub: "New beginnings, fresh air, blooming hope", scores: { renewal: 3, love: 1 } },
+      { emoji: "", label: "Summer", sub: "Long golden days full of energy and laughter", scores: { joy: 3, love: 1 } },
+      { emoji: "", label: "Autumn", sub: "Rich colors, nostalgia, and quiet beauty", scores: { remembrance: 3, peace: 1 } },
+      { emoji: "", label: "Winter", sub: "Still, reflective, and full of inner depth", scores: { peace: 3, remembrance: 1 } }
+    ]
+  },
+  {
+    text: "What kind of gift would mean the most to you?",
+    options: [
+      { emoji: "", label: "A heartfelt handwritten letter", sub: "Words from the heart move you the most", scores: { love: 3, remembrance: 1 } },
+      { emoji: "", label: "A spontaneous adventure", sub: "Shared experiences over material things", scores: { joy: 3, renewal: 1 } },
+      { emoji: "", label: "A peaceful evening together", sub: "Presence and stillness over grand gestures", scores: { peace: 3, love: 1 } },
+      { emoji: "", label: "Something that grows", sub: "A living thing that symbolizes lasting care", scores: { renewal: 3, peace: 1 } }
+    ]
+  },
+  {
+    text: "When you think about your life's purpose, what resonates most?",
+    options: [
+      { emoji: "", label: "To love and be loved", sub: "Deep connection is what life is made of", scores: { love: 3, peace: 1 } },
+      { emoji: "", label: "To bring joy wherever I go", sub: "You want to leave people smiling", scores: { joy: 3, renewal: 1 } },
+      { emoji: "", label: "To create peace and healing", sub: "You want to be a source of comfort", scores: { peace: 3, remembrance: 1 } },
+      { emoji: "", label: "To grow and inspire growth", sub: "Your purpose is transformation and renewal", scores: { renewal: 3, joy: 1 } }
+    ]
+  }
+];
+
+// ── FLOWER RESULTS MAP ──
+// JS SECTION: Result mapping data
+// Maps mood winner to a specific flower from the encyclopedia
+const resultMap = {
+  love: {
+    tagBg: '#FBEAF0',
+    img: 'redrose.png',
+    name: 'Red Rose',
+    scientific: 'Rosa',
+    meaning: 'Love & Passion',
+    origin: 'Ancient Persia',
+    season: 'Spring–Summer',
+    occasion: 'Romance, Anniversaries, Weddings',
+    desc: 'The red rose is perhaps the most enduring symbol of love and passion, cherished across cultures and centuries. Like you, it carries depth, warmth, and an ability to move people simply by being fully, unapologetically itself.',
+    why: 'You lead with your heart. Love — given freely and deeply — is the compass that guides everything you do.'
+  },
+  joy: {
+    tagBg: '#FAEEDA',
+    img: 'sunflower.png',
+    name: 'Sunflower',
+    scientific: 'Helianthus annuus',
+    meaning: 'Adoration & Loyalty',
+    origin: 'North America',
+    season: 'Summer',
+    occasion: 'Friendship, Gratitude, Celebrations',
+    desc: 'The sunflower turns its face toward the sun every single day — just like you turn toward the light in every situation. You are the person others orbit around, drawn by your warmth, energy, and unshakeable optimism.',
+    why: 'Your joy is contagious. You have a rare gift of lifting the people around you simply by being present.'
+  },
+  peace: {
+    tagBg: '#EEEDFE',
+    img: 'lavender.png',
+    name: 'Lavender',
+    scientific: 'Lavandula',
+    meaning: 'Calm & Devotion',
+    origin: 'Mediterranean',
+    season: 'Summer',
+    occasion: 'Serenity, Healing, Gratitude',
+    desc: 'Lavender has been prized for millennia for its calming fragrance and healing properties. It represents grace, serenity, and the devotion that comes with long-lasting love — all qualities that define who you are.',
+    why: 'You are the calm in other people\'s storms. Your presence alone brings healing, and that is a rare and beautiful gift.'
+  },
+  remembrance: {
+    tagBg: '#EEEEEE',
+    img: 'f-me-not.png',
+    name: 'Forget-Me-Not',
+    scientific: 'Myosotis',
+    meaning: 'Devotion & Remembrance',
+    origin: 'Europe, Asia & North America',
+    season: 'Fall–Early Spring',
+    occasion: 'Commemorate Loved Ones, Anniversaries',
+    desc: 'Forget-me-nots are small but impossibly vivid — you cannot pass one without noticing it. Like this flower, you leave a lasting impression. People carry you with them long after you\'ve parted.',
+    why: 'You feel things deeply and honor the connections that have shaped you. Memory and meaning are sacred to you.'
+  },
+  renewal: {
+    tagBg: '#E1F5EE', 
+    img: 'lilyvalley.png',
+    name: 'Lily of the Valley',
+    scientific: 'Convallaria majalis',
+    meaning: 'Sweetness & Renewal',
+    origin: 'Eurasia & Eastern North America',
+    season: 'Mid–Late Spring',
+    occasion: 'Weddings, Birthdays, New Beginnings',
+    desc: 'The Lily of the Valley blooms quietly in the shade, fragrant and graceful, heralding the return of spring. It speaks of transformation, fresh starts, and the courage it takes to begin again — themes that resonate deeply with your spirit.',
+    why: 'You are always becoming. Growth isn\'t just something you do — it\'s who you are at your core.'
+  }
+};
+
+// ── STATE ──
+// JS SECTION: State variables
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let scores = { love: 0, joy: 0, peace: 0, remembrance: 0, renewal: 0 };
+
+// ── INIT ──
+// JS FUNCTION: init() - initialize quiz UI and render first question
+function init() {
+  buildDots();
+  renderQuestion();
+}
+
+// JS FUNCTION: buildDots() - create step indicator dots for question progress
+function buildDots() {
+  const wrap = document.getElementById('step-dots');
+  wrap.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (i === 0 ? ' active' : '');
+    d.id = 'dot-' + i;
+    wrap.appendChild(d);
+  });
+}
+
+// JS FUNCTION: renderQuestion() - update the quiz card and progress UI for the current question
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('q-number').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('progress-label').textContent = `Question ${current + 1} of ${questions.length}`;
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  // dots
+  questions.forEach((_, i) => {
+    const d = document.getElementById('dot-' + i);
+    d.className = 'step-dot' + (i === current ? ' active' : i < current ? ' done' : '');
+  });
+
+  // options
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = q.options.map((opt, i) => `
+    <button class="option-btn${answers[current] === i ? ' selected' : ''}"
+            onclick="selectOption(${i})">
+      <span class="option-emoji">${opt.emoji}</span>
+      <div class="option-label">${opt.label}</div>
+      <div class="option-sub">${opt.sub}</div>
+    </button>
+  `).join('');
+
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').disabled = answers[current] === null;
+  document.getElementById('btn-next').textContent =
+    current === questions.length - 1 ? 'See my flower →' : 'Continue →';
+
+  // animate card in
+  const card = document.getElementById('quiz-card');
+  card.style.animation = 'none';
+  card.offsetHeight; // reflow
+  card.style.animation = 'cardIn 0.35s cubic-bezier(0.4,0,0.2,1)';
+}
+
+// JS FUNCTION: selectOption(i) - select an answer option and enable continue
+function selectOption(i) {
+  answers[current] = i;
+  document.querySelectorAll('.option-btn').forEach((b, idx) => {
+    b.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btn-next').disabled = false;
+}
+
+// JS FUNCTION: nextQ() - advance to the next question or show the result
+function nextQ() {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+// JS FUNCTION: prevQ() - go back to the previous question
+function prevQ() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+// JS FUNCTION: showResult() - calculate quiz result and display the result card
+function showResult() {
+  // tally scores
+  scores = { love: 0, joy: 0, peace: 0, remembrance: 0, renewal: 0 };
+  questions.forEach((q, qi) => {
+    const chosen = q.options[answers[qi]];
+    if (!chosen) return;
+    Object.entries(chosen.scores).forEach(([mood, val]) => {
+      scores[mood] = (scores[mood] || 0) + val;
+    });
+  });
+
+  // find winner
+  const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const flower = resultMap[winner];
+
+  // populate result card
+  document.querySelector('.result-header').style.background = flower.tagBg;
+  document.getElementById('res-img').src = flower.img;
+  document.getElementById('res-img').alt = flower.name;
+  document.getElementById('res-name').textContent = flower.name;
+  document.getElementById('res-scientific').textContent = flower.scientific;
+  document.getElementById('res-meaning').textContent = flower.meaning;
+  document.getElementById('res-why').textContent = flower.why;
+  document.getElementById('res-desc').textContent = flower.desc;
+  document.getElementById('res-origin').textContent = flower.origin;
+  document.getElementById('res-season').textContent = flower.season;
+  document.getElementById('res-occasion').textContent = flower.occasion;
+
+  // update progress to 100%
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('progress-pct').textContent = '100%';
+  questions.forEach((_, i) => {
+    document.getElementById('dot-' + i).className = 'step-dot done';
+  });
+
+  document.getElementById('quiz-card').style.display = 'none';
+  const rc = document.getElementById('result-card');
+  rc.classList.add('show');
+  rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// JS FUNCTION: retake() - restart the quiz and reset state
+function retake() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  scores = { love: 0, joy: 0, peace: 0, remembrance: 0, renewal: 0 };
+  document.getElementById('quiz-card').style.display = 'block';
+  document.getElementById('result-card').classList.remove('show');
+  buildDots();
+  renderQuestion();
+  document.getElementById('progress-area').scrollIntoView({ behavior: 'smooth' });
+}
+
+init();
+</script>
+</body>
+</html>
